@@ -15,16 +15,18 @@ Goal: two test orgs exist, and neither can read the other.
 
 | Done | ID | Task | Needs |
 | :---: | --- | --- | --- |
-| ☐ | T1.1 | Create the Next.js app (16.5.2 or later) with TypeScript, Tailwind and shadcn/ui | – |
+| ✅ | T1.1 | Create the Next.js app (16.5.2 or later) with TypeScript, Tailwind and shadcn/ui | – |
 | ☐ | T1.2 | Create Supabase projects for development and production, turn the Data API off, and set up environment variables | – |
-| ☐ | T1.3 | Add Drizzle with exact pinned versions, a pooled connection for the app and a direct connection for migrations | T1.1, T1.2 |
-| ☐ | T1.4 | Prove the org migration runner: apply one SQL migration set to two schemas, with a version record in each. Check that generated SQL does not name `public` | T1.3 |
-| ☐ | T1.5 | Create the `platform` schema: `organizations`, `accounts`, `super_admins`, `audit_log` | T1.3 |
-| ☐ | T1.6 | Write the provisioning function that creates an org's schema, database role and tables | T1.4, T1.5 |
-| ☐ | T1.7 | Write the `withOrg()` helper: check the user, check the permission, then set the org role and schema with `SET LOCAL` | T1.6 |
-| ☐ | T1.8 | Add a lint rule that blocks direct database imports outside `src/server` | T1.7 |
-| ☐ | T1.9 | Build login, logout and session refresh with Supabase Auth | T1.2, T1.5 |
-| ☐ | T1.10 | Write isolation tests with two orgs, and run them with lint and type checks on every change | T1.7 |
+| ✅ | T1.3 | Add Drizzle with exact pinned versions, a pooled connection for the app and a direct connection for migrations | T1.1, T1.2 |
+| ✅ | T1.4 | Prove the org migration runner: apply one SQL migration set to two schemas, with a version record in each. Check that generated SQL does not name `public` | T1.3 |
+| ✅ | T1.5 | Create the `platform` schema: `organizations`, `accounts`, `super_admins`, `audit_log` | T1.3 |
+| ✅ | T1.6 | Write the provisioning function that creates an org's schema, database role and tables | T1.4, T1.5 |
+| ✅ | T1.7 | Write the `withOrg()` helper: check the user, check the permission, then set the org role and schema with `SET LOCAL` | T1.6 |
+| ✅ | T1.8 | Add a lint rule that blocks direct database imports outside `src/server` | T1.7 |
+| ✅ | T1.9 | Build login, logout and session refresh with Supabase Auth | T1.2, T1.5 |
+| ✅ | T1.10 | Write isolation tests with two orgs, and run them with lint and type checks on every change | T1.7 |
+
+**Still open:** T1.2 needs your Supabase account. Until then, phase 1 is checked against a local Postgres and a local copy of Supabase's login server.
 
 ## Phase 2: Onboarding
 
@@ -49,8 +51,8 @@ Goal: an admin creates a role and a user, and that user's menu matches the role.
 
 | Done | ID | Task | Needs |
 | :---: | --- | --- | --- |
-| ☐ | T3.1 | Define the fixed permission list in code | T1.7 |
-| ☐ | T3.2 | Create role tables and the default roles: Org Admin (locked), HR, Payroll, Employee | T3.1 |
+| ✅ | T3.1 | Define the fixed permission list in code | T1.7 |
+| ✅ | T3.2 | Create role tables and the default roles: Org Admin (locked), HR, Payroll, Employee | T3.1 |
 | ☐ | T3.3 | Build role screens: create, copy, edit, choose permissions | T3.2 |
 | ☐ | T3.4 | Enforce the safety rules: grant only permissions you hold, and keep at least one active Org Admin | T3.2 |
 | ☐ | T3.5 | Build the org layout with a menu driven by permissions | T3.2 |

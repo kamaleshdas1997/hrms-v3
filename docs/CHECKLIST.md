@@ -17,17 +17,17 @@ Tick an item only after seeing it work. A phase is done when all its boxes are t
 
 - [ ] App runs locally and on a deployed preview (T1.1)
 - [ ] Data API is off in both Supabase projects (T1.2)
-- [ ] `platform` schema is in place (T1.5)
-- [ ] One command migrates every org schema (T1.4)
+- [x] `platform` schema is in place (T1.5)
+- [x] One command migrates every org schema (T1.4)
 
 **Accepted when**
 
-- [ ] Two test orgs exist with identical tables and separate data
-- [ ] A test acting as org A gets an error when it reads org B
-- [ ] A query with no org set returns an error, not data
-- [ ] A migration that fails on one org leaves that org unchanged, and a rerun finishes the job
+- [x] Two test orgs exist with identical tables and separate data
+- [x] A test acting as org A gets an error when it reads org B
+- [x] A query with no org set returns an error, not data
+- [x] A migration that fails on one org leaves that org unchanged, and a rerun finishes the job
 - [ ] Isolation tests, lint and type checks run on every change
-- [ ] No secret key reaches the browser
+- [x] No secret key reaches the browser
 
 ## Phase 2: Onboarding
 
