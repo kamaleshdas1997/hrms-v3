@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { onboardOrg } from "./actions";
-import { OneTimeLogin } from "./one-time-login";
+import { OneTimeLogin } from "@/components/one-time-login";
 
 const FIELDS = [
   { name: "name", label: "Organisation name", type: "text", hint: "" },

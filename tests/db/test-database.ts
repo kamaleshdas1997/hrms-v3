@@ -31,14 +31,18 @@ export async function createTestDatabase() {
   const admin = connectAdmin(adminUrl.href);
   // One connection, so every test also proves nothing leaks between transactions.
   const app = connectApp(appUrl.href, 1);
+  const second = connectApp(appUrl.href, 1);
 
   return {
     admin,
     db: drizzle({ client: app }),
+    /** A second connection, for tests where two people act at the same time. */
+    otherDb: drizzle({ client: second }),
     async drop() {
       const orgs = await admin<{ schema_name: string }[]>`
         select schema_name from platform.organizations`;
       await app.end();
+      await second.end();
       await admin.end();
       await server`drop database ${server(name)}`;
       for (const { schema_name } of orgs) await server`drop role ${server(schema_name)}`;

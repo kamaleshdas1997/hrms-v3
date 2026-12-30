@@ -4,10 +4,12 @@ import type { PostgresJsDatabase } from "drizzle-orm/postgres-js";
 import { accounts, organizations, superAdmins } from "@/db/platform/schema";
 import { issuedAt } from "./temp-password";
 
+export type OrgInfo = { id: string; name: string; domain: string; schemaName: string };
+
 export type Actor =
   | { kind: "super_admin"; authUserId: string; email: string }
   | { kind: "password_change"; authUserId: string; tempPasswordIssuedAt: Date }
-  | { kind: "org"; authUserId: string; accountId: string; orgName: string; schemaName: string }
+  | { kind: "org"; authUserId: string; accountId: string; org: OrgInfo }
   | { kind: "blocked"; reason: "no_account" | "account_deactivated" | "org_suspended" | "password_expired" };
 
 /** Decides what a logged-in Supabase user may enter. Status is read fresh every time. */
@@ -24,9 +26,13 @@ export async function resolveActor(db: PostgresJsDatabase, authUserId: string): 
       accountStatus: accounts.status,
       mustChangePassword: accounts.mustChangePassword,
       tempPasswordExpiresAt: accounts.tempPasswordExpiresAt,
-      orgName: organizations.name,
       orgStatus: organizations.status,
-      schemaName: organizations.schemaName,
+      org: {
+        id: organizations.id,
+        name: organizations.name,
+        domain: organizations.domain,
+        schemaName: organizations.schemaName,
+      },
     })
     .from(accounts)
     .innerJoin(organizations, eq(organizations.id, accounts.orgId))
@@ -44,7 +50,6 @@ export async function resolveActor(db: PostgresJsDatabase, authUserId: string): 
     kind: "org",
     authUserId,
     accountId: row.accountId,
-    orgName: row.orgName,
-    schemaName: row.schemaName,
+    org: row.org,
   };
 }

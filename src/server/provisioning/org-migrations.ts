@@ -82,6 +82,10 @@ export async function migrateOrg(
   await tx`grant select, insert, update, delete on all tables in schema ${org} to ${org}`;
   await tx`grant usage on all sequences in schema ${org} to ${org}`;
   await tx`revoke insert, update, delete on _migrations from ${org}`;
+  // History is only ever added to.
+  const [{ hasAudit }] = await tx<{ hasAudit: boolean }[]>`
+    select to_regclass('audit_log') is not null as "hasAudit"`;
+  if (hasAudit) await tx`revoke update, delete on audit_log from ${org}`;
 
   return applied;
 }

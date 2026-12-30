@@ -195,7 +195,7 @@ describe("who can enter", () => {
 
   test("status changes apply on the next request", async () => {
     const { authUserId } = await addAccount(a, "one@alpha.test");
-    expect(await resolveActor(t.db, authUserId)).toMatchObject({ kind: "org", schemaName: a.schemaName });
+    expect(await resolveActor(t.db, authUserId)).toMatchObject({ kind: "org", org: { schemaName: a.schemaName } });
 
     await t.db.update(organizations).set({ status: "suspended" }).where(sql`id = ${a.id}`);
     expect(await resolveActor(t.db, authUserId)).toEqual({ kind: "blocked", reason: "org_suspended" });

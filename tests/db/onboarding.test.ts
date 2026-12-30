@@ -53,7 +53,7 @@ test("creates the org, an admin with every permission, and one login", async () 
   await t.db.update(accounts).set({ mustChangePassword: false }).where(eq(accounts.id, account.id));
   const resolved = await resolveActor(t.db, account.authUserId);
   if (resolved.kind !== "org") throw new Error("expected an org member");
-  const member = await runInOrg(t.db, resolved.schemaName, (tx) => loadMember(tx, resolved.accountId));
+  const member = await runInOrg(t.db, resolved.org.schemaName, (tx) => loadMember(tx, resolved.accountId));
   expect(member?.permissions.size).toBe(ALL_PERMISSIONS.length);
   expect((await listOrgs(t.db)).find((o) => o.id === orgId)).toMatchObject({ logins: 1 });
 });

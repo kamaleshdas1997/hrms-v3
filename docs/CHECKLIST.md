@@ -4,8 +4,8 @@ Tick an item only after seeing it work. A phase is done when all its boxes are t
 
 ## Decisions to confirm
 
-- [ ] What "manager group" means (assumed: managers sit in groups with their own manager)
-- [ ] Whether an employee can be in several groups (assumed: one)
+- [x] What "manager group" means (confirmed: managers sit in groups with their own manager)
+- [x] Whether an employee can be in several groups (confirmed: one)
 - [ ] Approval levels for the first orgs (assumed: one, adjustable per leave type)
 - [ ] Country payroll rules (assumed: none, entered as ordinary components)
 - [ ] Leave deducted from gross or base pay (assumed: gross, by calendar days)
@@ -26,7 +26,7 @@ Tick an item only after seeing it work. A phase is done when all its boxes are t
 - [x] A test acting as org A gets an error when it reads org B
 - [x] A query with no org set returns an error, not data
 - [x] A migration that fails on one org leaves that org unchanged, and a rerun finishes the job
-- [ ] Isolation tests, lint and type checks run on every change
+- [x] Isolation tests, lint and type checks run on every change
 - [x] No secret key reaches the browser
 
 ## Phase 2: Onboarding
@@ -52,22 +52,22 @@ Tick an item only after seeing it work. A phase is done when all its boxes are t
 
 **Delivered**
 
-- [ ] Roles, departments, designations, groups and salary components (T3.3, T3.6 to T3.8)
-- [ ] Create, edit, deactivate and reset users (T3.10, T3.11)
+- [x] Roles, departments, designations, groups and salary components (T3.3, T3.6 to T3.8)
+- [x] Create, edit, deactivate and reset users (T3.10, T3.11)
 
 **Accepted when**
 
-- [ ] A new user's menu matches their role
-- [ ] Opening a forbidden page by its address is refused
-- [ ] Calling a forbidden action directly is refused
-- [ ] A user cannot grant a permission they do not hold
-- [ ] The last active Org Admin cannot be removed or deactivated
-- [ ] A user cannot be saved without department, designation and base pay
-- [ ] An email outside the org's domain is refused
-- [ ] Circular management is refused
-- [ ] A raise leaves earlier salary records unchanged
-- [ ] A user without `salary.view` cannot see another person's salary anywhere
-- [ ] Salary and role changes appear in the audit log
+- [x] A new user's menu matches their role
+- [x] Opening a forbidden page by its address is refused
+- [x] Calling a forbidden action directly is refused
+- [x] A user cannot grant a permission they do not hold
+- [x] The last active Org Admin cannot be removed or deactivated
+- [x] A user cannot be saved without department, designation and base pay
+- [x] An email outside the org's domain is refused
+- [x] Circular management is refused
+- [x] A raise leaves earlier salary records unchanged
+- [x] A user without `salary.view` cannot see another person's salary anywhere
+- [x] Salary and role changes appear in the audit log
 
 ## Phase 4: Leave
 

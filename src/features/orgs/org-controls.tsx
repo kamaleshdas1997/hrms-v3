@@ -4,7 +4,7 @@ import { useState, useTransition } from "react";
 
 import { Button } from "@/components/ui/button";
 import { changeOrgStatus, resetOrgAdmin } from "./actions";
-import { OneTimeLogin } from "./one-time-login";
+import { OneTimeLogin } from "@/components/one-time-login";
 
 type Props = { id: string; status: "active" | "suspended"; adminEmail: string };
 

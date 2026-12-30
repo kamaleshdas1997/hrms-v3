@@ -97,3 +97,16 @@ export const DEFAULT_ROLES: {
     permissions: ["leave.apply"],
   },
 ];
+
+const inArea = (...prefixes: string[]) =>
+  ALL_PERMISSIONS.filter((p) => prefixes.includes(p.split(".")[0]));
+
+/** How permissions are grouped on the role screen. */
+export const PERMISSION_AREAS: { title: string; permissions: Permission[] }[] = [
+  { title: "Users and roles", permissions: inArea("users", "roles") },
+  { title: "Organisation", permissions: inArea("departments", "designations", "groups", "settings") },
+  { title: "Leave", permissions: inArea("leave", "leave_types") },
+  { title: "Salary", permissions: inArea("salary", "salary_components") },
+  { title: "Payroll", permissions: inArea("payroll") },
+  { title: "Audit", permissions: inArea("audit") },
+];

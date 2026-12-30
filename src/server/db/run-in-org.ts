@@ -25,3 +25,20 @@ export function runInOrg<T>(
     return fn(tx);
   });
 }
+
+/**
+ * Leaves the org for one step inside its transaction, to update the shared `platform`
+ * tables together with org data. Always limit the queries in `fn` to the current org.
+ */
+export async function asPlatform<T>(
+  tx: OrgDb,
+  schemaName: string,
+  fn: () => Promise<T>,
+): Promise<T> {
+  assertOrgSchemaName(schemaName);
+  await tx.execute(sql`select set_config('role', 'none', true)`);
+  const result = await fn();
+  // Not in a finally block: after an error the transaction is over and accepts no commands.
+  await tx.execute(sql`select set_config('role', ${schemaName}, true)`);
+  return result;
+}

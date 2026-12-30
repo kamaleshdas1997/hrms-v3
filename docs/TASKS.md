@@ -47,24 +47,24 @@ Goal: the super admin onboards an org, and its admin logs in.
 
 Goal: an admin creates a role and a user, and that user's menu matches the role.
 
-**Confirm first:** what "manager group" means, and whether an employee can be in several groups.
+**Decided:** each person is in one group with one manager. Managers sit in a manager group, whose own manager is the next approval level.
 
 | Done | ID | Task | Needs |
 | :---: | --- | --- | --- |
 | ✅ | T3.1 | Define the fixed permission list in code | T1.7 |
 | ✅ | T3.2 | Create role tables and the default roles: Org Admin (locked), HR, Payroll, Employee | T3.1 |
-| ☐ | T3.3 | Build role screens: create, copy, edit, choose permissions | T3.2 |
-| ☐ | T3.4 | Enforce the safety rules: grant only permissions you hold, and keep at least one active Org Admin | T3.2 |
-| ☐ | T3.5 | Build the org layout with a menu driven by permissions | T3.2 |
-| ☐ | T3.6 | Build departments and designations: create, edit, deactivate | T3.5 |
-| ☐ | T3.7 | Build manager and employee groups, each with one manager. Refuse circular management | T3.5 |
-| ☐ | T3.8 | Build salary components: addition or deduction, fixed or percentage of base pay | T3.5 |
-| ☐ | T3.9 | Create employee and salary tables, with a start date on every salary | T3.6, T3.8 |
-| ☐ | T3.10 | Build the create-user form: department, designation, group, role, base pay, components. Save it in one transaction and show a one-time password | T2.5, T3.7, T3.9 |
-| ☐ | T3.11 | Build the user list, edit, deactivate and password reset | T3.10 |
-| ☐ | T3.12 | Build the salary change screen, which adds a new dated salary | T3.10 |
-| ☐ | T3.13 | Build "My profile" | T3.10 |
-| ☐ | T3.14 | Create the org audit log, and record salary and role changes | T3.10 |
+| ✅ | T3.3 | Build role screens: create, copy, edit, choose permissions | T3.2 |
+| ✅ | T3.4 | Enforce the safety rules: grant only permissions you hold, and keep at least one active Org Admin | T3.2 |
+| ✅ | T3.5 | Build the org layout with a menu driven by permissions | T3.2 |
+| ✅ | T3.6 | Build departments and designations: create, edit, deactivate | T3.5 |
+| ✅ | T3.7 | Build manager and employee groups, each with one manager. Refuse circular management | T3.5 |
+| ✅ | T3.8 | Build salary components: addition or deduction, fixed or percentage of base pay | T3.5 |
+| ✅ | T3.9 | Create employee and salary tables, with a start date on every salary | T3.6, T3.8 |
+| ✅ | T3.10 | Build the create-user form: department, designation, group, role, base pay, components. Save it in one transaction and show a one-time password | T2.5, T3.7, T3.9 |
+| ✅ | T3.11 | Build the user list, edit, deactivate and password reset | T3.10 |
+| ✅ | T3.12 | Build the salary change screen, which adds a new dated salary | T3.10 |
+| ✅ | T3.13 | Build "My profile" | T3.10 |
+| ✅ | T3.14 | Create the org audit log, and record salary and role changes | T3.10 |
 
 ## Phase 4: Leave
 
