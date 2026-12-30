@@ -34,14 +34,14 @@ Goal: the super admin onboards an org, and its admin logs in.
 
 | Done | ID | Task | Needs |
 | :---: | --- | --- | --- |
-| ☐ | T2.1 | Write the setup script that creates the super admin, and require two-factor login | T1.9 |
-| ☐ | T2.2 | Build the super admin layout and org list | T2.1 |
-| ☐ | T2.3 | Build the onboard-org form: name, contact email, domain. Reject a domain already in use | T2.2 |
-| ☐ | T2.4 | Create the org and `admin@domain` login together, and undo earlier steps if one fails | T1.6, T2.3 |
-| ☐ | T2.5 | Show the one-time password once with a copy button. Never store or log it | T2.4 |
-| ☐ | T2.6 | Force a new password at first login, and expire one-time passwords after 72 hours | T2.5 |
-| ☐ | T2.7 | Build org detail: suspend, reactivate, reset the admin password | T2.4 |
-| ☐ | T2.8 | Record super admin actions in the platform audit log | T2.4 |
+| ✅ | T2.1 | Write the setup script that creates the super admin, and require two-factor login | T1.9 |
+| ✅ | T2.2 | Build the super admin layout and org list | T2.1 |
+| ✅ | T2.3 | Build the onboard-org form: name, contact email, domain. Reject a domain already in use | T2.2 |
+| ✅ | T2.4 | Create the org and `admin@domain` login together, and undo earlier steps if one fails | T1.6, T2.3 |
+| ✅ | T2.5 | Show the one-time password once with a copy button. Never store or log it | T2.4 |
+| ✅ | T2.6 | Force a new password at first login, and expire one-time passwords after 72 hours | T2.5 |
+| ✅ | T2.7 | Build org detail: suspend, reactivate, reset the admin password | T2.4 |
+| ✅ | T2.8 | Record super admin actions in the platform audit log | T2.4 |
 
 ## Phase 3: Roles and people
 

@@ -8,7 +8,7 @@ import { APP_ROLE } from "./setup-database";
 
 export const newOrgSchema = z.object({
   name: z.string().trim().min(2).max(120),
-  contactEmail: z.email().trim().toLowerCase(),
+  contactEmail: z.string().trim().toLowerCase().pipe(z.email()),
   domain: z
     .string()
     .trim()

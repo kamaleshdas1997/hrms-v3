@@ -188,7 +188,7 @@ describe("who can enter", () => {
     const authUserId = crypto.randomUUID();
     const [account] = await t.db
       .insert(accounts)
-      .values({ authUserId, orgId: o.id, email })
+      .values({ authUserId, orgId: o.id, email, mustChangePassword: false })
       .returning({ id: accounts.id });
     return { authUserId, accountId: account.id };
   }

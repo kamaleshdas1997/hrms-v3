@@ -23,6 +23,7 @@ export async function withOrg<T>(
 ): Promise<T> {
   const actor = await getActor();
   if (!actor) redirect("/login");
+  if (actor.kind === "password_change") redirect("/set-password");
   if (actor.kind !== "org") redirect("/no-access");
 
   return runInOrg(db(), actor.schemaName, async (tx) => {

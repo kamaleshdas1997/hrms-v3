@@ -33,20 +33,20 @@ Tick an item only after seeing it work. A phase is done when all its boxes are t
 
 **Delivered**
 
-- [ ] Super admin login with two-factor (T2.1)
-- [ ] Org list, onboarding form and org detail (T2.2, T2.3, T2.7)
+- [x] Super admin login with two-factor (T2.1)
+- [x] Org list, onboarding form and org detail (T2.2, T2.3, T2.7)
 
 **Accepted when**
 
-- [ ] Onboarding an org shows a working `admin@domain` login
-- [ ] The one-time password cannot be seen again after leaving the page
-- [ ] The one-time password is absent from the app's tables and logs
-- [ ] No other page opens until the new password is set
-- [ ] A one-time password older than 72 hours is refused
-- [ ] A duplicate domain is refused
-- [ ] A failure partway through leaves no org, schema or login behind
-- [ ] A suspended org is blocked on its next request
-- [ ] An org admin cannot open any super admin page
+- [x] Onboarding an org shows a working `admin@domain` login
+- [x] The one-time password cannot be seen again after leaving the page
+- [x] The one-time password is absent from the app's tables and logs
+- [x] No other page opens until the new password is set
+- [x] A one-time password older than 72 hours is refused
+- [x] A duplicate domain is refused
+- [x] A failure partway through leaves no org, schema or login behind
+- [x] A suspended org is blocked on its next request
+- [x] An org admin cannot open any super admin page
 
 ## Phase 3: Roles and people
 

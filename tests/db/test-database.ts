@@ -27,8 +27,8 @@ export async function createTestDatabase() {
   appUrl.username = APP_ROLE;
   appUrl.password = APP_PASSWORD;
 
+  await setupDatabase(adminUrl.href, APP_PASSWORD);
   const admin = connectAdmin(adminUrl.href);
-  await setupDatabase(admin, APP_PASSWORD);
   // One connection, so every test also proves nothing leaks between transactions.
   const app = connectApp(appUrl.href, 1);
 

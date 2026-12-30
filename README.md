@@ -14,7 +14,8 @@ You need Node 22 and a Supabase project on Postgres 16 or 17.
 2. Run `npm install`.
 3. Copy `.env.example` to `.env.local` and fill it in.
 4. Run `npm run db:setup` to create the `platform` schema and the app's restricted database login.
-5. Run `npm run dev` and open http://localhost:3000.
+5. Run `npm run admin:create -- you@example.com` to create your super admin login.
+6. Run `npm run dev`, open http://localhost:3000, log in and set up two-factor login straight away.
 
 ## Commands
 
@@ -24,6 +25,7 @@ You need Node 22 and a Supabase project on Postgres 16 or 17.
 | `npm test` | Runs all tests. Needs a local Postgres, see below |
 | `npm run lint`, `npm run typecheck` | Checks the code |
 | `npm run db:setup` | Creates or updates the `platform` schema. Safe to repeat |
+| `npm run admin:create -- <email>` | Creates a super admin and prints the password once |
 | `npm run db:generate:org` | Writes a migration after you change `src/db/org/schema.ts` |
 | `npm run db:generate:platform` | Writes a migration after you change `src/db/platform/schema.ts` |
 | `npm run db:migrate:orgs` | Applies new org migrations to every org |
