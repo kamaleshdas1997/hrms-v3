@@ -41,7 +41,7 @@ export default async function MyLeavePage() {
                   <Cell>{b.isPaid ? b.allowance : "Unpaid"}</Cell>
                   <Cell>{b.approved}</Cell>
                   <Cell>{b.pending}</Cell>
-                  <Cell>{b.isPaid ? b.allowance - b.approved : ""}</Cell>
+                  <Cell>{b.isPaid ? Math.max(0, b.allowance - b.approved) : ""}</Cell>
                 </Row>
               ))}
             </tbody>
