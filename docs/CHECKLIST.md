@@ -73,20 +73,20 @@ Tick an item only after seeing it work. A phase is done when all its boxes are t
 
 **Delivered**
 
-- [ ] Leave types, holidays and balances (T4.1 to T4.3)
-- [ ] Apply, approvals inbox and "My leave" (T4.4, T4.6, T4.9)
+- [x] Leave types, holidays and balances (T4.1 to T4.3)
+- [x] Apply, approvals inbox and "My leave" (T4.4, T4.6, T4.9)
 
 **Accepted when**
 
-- [ ] A two-level request needs both approvals, in order
-- [ ] A manager sees only their own group's requests
-- [ ] Nobody can approve their own leave
-- [ ] A request with no available approver reaches someone with `leave.decide_any`
-- [ ] Weekends and holidays are not counted
-- [ ] Half days are counted as 0.5
-- [ ] Overlapping requests are refused
-- [ ] Balances change on approval and return on cancellation
-- [ ] Rejected, over-allowance and still-pending leave is flagged
+- [x] A two-level request needs both approvals, in order
+- [x] A manager sees only their own group's requests
+- [x] Nobody can approve their own leave
+- [x] A request with no available approver reaches someone with `leave.decide_any`
+- [x] Weekends and holidays are not counted
+- [x] Half days are counted as 0.5
+- [x] Overlapping requests are refused
+- [x] Balances change on approval and return on cancellation
+- [x] Rejected, over-allowance and still-pending leave is flagged
 
 ## Phase 5: Payroll
 

@@ -12,6 +12,7 @@ import {
   check,
   date,
   index,
+  integer,
   jsonb,
   numeric,
   pgTable,
@@ -204,4 +205,128 @@ export const auditLog = pgTable(
     createdAt,
   },
   (t) => [index("audit_log_created_at_idx").on(t.createdAt)],
+);
+
+/** One row at most. Without it, the defaults in server/org/settings.ts apply. */
+export const orgSettings = pgTable(
+  "org_settings",
+  {
+    id: integer("id").primaryKey().default(1),
+    /** 0 is Sunday and 6 is Saturday. */
+    weekendDays: integer("weekend_days").array().notNull(),
+  },
+  (t) => [check("org_settings_one_row", sql`${t.id} = 1`)],
+);
+
+export const holidays = pgTable("holidays", {
+  date: date("date").primaryKey(),
+  name: text("name").notNull(),
+});
+
+/** Paid or unpaid is fixed at creation, so past leave keeps its meaning. */
+export const leaveTypes = pgTable(
+  "leave_types",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    name: text("name").notNull().unique(),
+    isPaid: boolean("is_paid").notNull(),
+    /** Days a year. Paid days beyond it are deducted. Not used for unpaid types. */
+    yearlyAllowance: numeric("yearly_allowance", { precision: 4, scale: 1 }).notNull(),
+    approvalLevels: integer("approval_levels").notNull().default(1),
+    isActive: boolean("is_active").notNull().default(true),
+    createdAt,
+  },
+  (t) => [
+    check("leave_types_allowance_valid", sql`${t.yearlyAllowance} between 0 and 366`),
+    check("leave_types_levels_valid", sql`${t.approvalLevels} between 1 and 5`),
+  ],
+);
+
+/**
+ * Someone's allowance for one year, fixed when they first apply. Days used are always
+ * counted from their requests, so a balance cannot drift.
+ */
+export const leaveBalances = pgTable(
+  "leave_balances",
+  {
+    employeeId: uuid("employee_id")
+      .notNull()
+      .references(() => employees.id),
+    leaveTypeId: uuid("leave_type_id")
+      .notNull()
+      .references(() => leaveTypes.id),
+    year: integer("year").notNull(),
+    allowance: numeric("allowance", { precision: 4, scale: 1 }).notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.employeeId, t.leaveTypeId, t.year] })],
+);
+
+export const leaveRequests = pgTable(
+  "leave_requests",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    employeeId: uuid("employee_id")
+      .notNull()
+      .references(() => employees.id),
+    leaveTypeId: uuid("leave_type_id")
+      .notNull()
+      .references(() => leaveTypes.id),
+    startDate: date("start_date").notNull(),
+    endDate: date("end_date").notNull(),
+    days: numeric("days", { precision: 4, scale: 1 }).notNull(),
+    reason: text("reason").notNull(),
+    status: text("status", { enum: ["pending", "approved", "rejected", "cancelled"] })
+      .notNull()
+      .default("pending"),
+    /** Copied from the leave type, so later changes do not affect open requests. */
+    levels: integer("levels").notNull(),
+    decidedAt: timestamp("decided_at", { withTimezone: true }),
+    createdAt,
+  },
+  (t) => [
+    index("leave_requests_employee_id_idx").on(t.employeeId),
+    index("leave_requests_status_idx").on(t.status),
+    check("leave_requests_dates_valid", sql`${t.endDate} >= ${t.startDate}`),
+    check(
+      "leave_requests_status_valid",
+      sql`${t.status} in ('pending', 'approved', 'rejected', 'cancelled')`,
+    ),
+  ],
+);
+
+/** The working days a request covers. Weekends and holidays have no row. */
+export const leaveDays = pgTable(
+  "leave_days",
+  {
+    requestId: uuid("request_id")
+      .notNull()
+      .references(() => leaveRequests.id),
+    date: date("date").notNull(),
+    portion: numeric("portion", { precision: 2, scale: 1 }).notNull(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.requestId, t.date] }),
+    index("leave_days_date_idx").on(t.date),
+    check("leave_days_portion_valid", sql`${t.portion} in (0.5, 1)`),
+  ],
+);
+
+export const leaveApprovals = pgTable(
+  "leave_approvals",
+  {
+    requestId: uuid("request_id")
+      .notNull()
+      .references(() => leaveRequests.id),
+    level: integer("level").notNull(),
+    decidedBy: uuid("decided_by")
+      .notNull()
+      .references(() => employees.id),
+    decision: text("decision", { enum: ["approved", "rejected"] }).notNull(),
+    comment: text("comment").notNull().default(""),
+    createdAt,
+  },
+  (t) => [
+    primaryKey({ columns: [t.requestId, t.level] }),
+    check("leave_approvals_decision_valid", sql`${t.decision} in ('approved', 'rejected')`),
+  ],
 );

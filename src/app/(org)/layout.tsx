@@ -2,25 +2,36 @@ import Link from "next/link";
 
 import { LogoutButton } from "@/features/auth/logout-button";
 import type { Permission } from "@/lib/permissions";
+import { isApprover } from "@/server/org/leave";
 import { withOrg } from "@/server/org/with-org";
 
-const MENU: { href: string; label: string; needs?: Permission }[] = [
+const MENU: { href: string; label: string; needs?: Permission | "approver" }[] = [
   { href: "/dashboard", label: "Dashboard" },
   { href: "/profile", label: "My profile" },
+  { href: "/leave", label: "My leave" },
+  { href: "/approvals", label: "Approvals", needs: "approver" },
   { href: "/people", label: "Users", needs: "users.view" },
   { href: "/roles", label: "Roles", needs: "roles.view" },
   { href: "/departments", label: "Departments", needs: "departments.manage" },
   { href: "/designations", label: "Designations", needs: "designations.manage" },
   { href: "/groups", label: "Groups", needs: "groups.manage" },
+  { href: "/leave-types", label: "Leave types", needs: "leave_types.manage" },
+  { href: "/holidays", label: "Holidays", needs: "leave_types.manage" },
   { href: "/salary-components", label: "Salary components", needs: "salary_components.manage" },
 ];
 
 /** Hiding a link is a convenience. Each page and action checks the permission itself. */
 export default async function OrgLayout({ children }: { children: React.ReactNode }) {
-  const { orgName, menu } = await withOrg(null, async ({ org, member }) => ({
-    orgName: org.name,
-    menu: MENU.filter((m) => !m.needs || member.permissions.has(m.needs)),
-  }));
+  const { orgName, menu } = await withOrg(null, async (ctx) => {
+    const approver = await isApprover(ctx);
+    return {
+      orgName: ctx.org.name,
+      menu: MENU.filter(({ needs }) => {
+        if (!needs) return true;
+        return needs === "approver" ? approver : ctx.member.permissions.has(needs);
+      }),
+    };
+  });
   return (
     <>
       <header className="flex items-center justify-between gap-4 border-b px-6 py-3">

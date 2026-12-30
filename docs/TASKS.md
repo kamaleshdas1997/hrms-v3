@@ -70,20 +70,20 @@ Goal: an admin creates a role and a user, and that user's menu matches the role.
 
 Goal: a request passes two approval levels, and a rejected one is flagged.
 
-**Confirm first:** how many approval levels the first orgs need.
+**Default:** one approval level, which each leave type can change to between one and five.
 
 | Done | ID | Task | Needs |
 | :---: | --- | --- | --- |
-| ☐ | T4.1 | Build leave types: paid or unpaid, yearly allowance, number of approval levels | T3.5 |
-| ☐ | T4.2 | Build the holiday calendar and weekend setting | T3.5 |
-| ☐ | T4.3 | Create yearly leave balances for each employee | T4.1, T3.10 |
-| ☐ | T4.4 | Build apply for leave: half days, overlap check, weekends and holidays skipped | T4.2, T4.3 |
-| ☐ | T4.5 | Work out approvers from groups, moving up when a level is empty or is the applicant | T3.7, T4.1 |
-| ☐ | T4.6 | Build the approvals inbox: approve or reject with a comment, level by level | T4.4, T4.5 |
-| ☐ | T4.7 | Update balances on approval and cancellation | T4.6 |
-| ☐ | T4.8 | Flag rejected, over-allowance and still-pending leave for payroll | T4.6 |
-| ☐ | T4.9 | Build "My leave" with status, history and cancel | T4.4 |
-| ☐ | T4.10 | Build the all-leave view for users with `leave.view_all` | T4.6 |
+| ✅ | T4.1 | Build leave types: paid or unpaid, yearly allowance, number of approval levels | T3.5 |
+| ✅ | T4.2 | Build the holiday calendar and weekend setting | T3.5 |
+| ✅ | T4.3 | Create yearly leave balances for each employee | T4.1, T3.10 |
+| ✅ | T4.4 | Build apply for leave: half days, overlap check, weekends and holidays skipped | T4.2, T4.3 |
+| ✅ | T4.5 | Work out approvers from groups, moving up when a level is empty or is the applicant | T3.7, T4.1 |
+| ✅ | T4.6 | Build the approvals inbox: approve or reject with a comment, level by level | T4.4, T4.5 |
+| ✅ | T4.7 | Update balances on approval and cancellation | T4.6 |
+| ✅ | T4.8 | Flag rejected, over-allowance and still-pending leave for payroll | T4.6 |
+| ✅ | T4.9 | Build "My leave" with status, history and cancel | T4.4 |
+| ✅ | T4.10 | Build the all-leave view for users with `leave.view_all` | T4.6 |
 
 ## Phase 5: Payroll
 
