@@ -26,6 +26,12 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm run typecheck
+      - name: Migrations match the schema files
+        run: |
+          npm run db:generate:platform
+          npm run db:generate:org
+          git diff --exit-code -- src/db
+          test -z "$(git ls-files --others --exclude-standard src/db)"
       - name: Create a database owner without superuser rights, like Supabase's
         run: psql postgres://postgres:postgres@localhost:5432/postgres -c "create role hrms_owner login createdb createrole password 'owner'"
       - run: npm test

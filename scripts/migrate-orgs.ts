@@ -2,7 +2,7 @@ import { connectAdmin } from "@/server/db/connection";
 import { loadOrgMigrations, migrateAllOrgs } from "@/server/provisioning/org-migrations";
 import { requireEnv } from "./env";
 
-const admin = connectAdmin(requireEnv("DATABASE_ADMIN_URL"));
+const admin = connectAdmin(requireEnv("DATABASE_DIRECT_URL"));
 try {
   const results = await migrateAllOrgs(admin, await loadOrgMigrations());
   for (const { schemaName, applied, error } of results) {

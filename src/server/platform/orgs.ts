@@ -44,7 +44,7 @@ export async function createOrg(input: NewOrg): Promise<OnboardResult> {
     return { ok: false, field: issue.path[0] as keyof NewOrg, error: issue.message };
   }
 
-  const admin = connectAdmin(env().DATABASE_ADMIN_URL);
+  const admin = connectAdmin(env().DATABASE_DIRECT_URL);
   try {
     const migrations = await loadOrgMigrations();
     const result = await onboardOrg({ admin, logins: logins(), migrations }, parsed.data, actor.authUserId);

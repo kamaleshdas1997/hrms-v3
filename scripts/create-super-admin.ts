@@ -12,7 +12,7 @@ const logins = supabaseLoginAdmin(
   requireEnv("NEXT_PUBLIC_SUPABASE_URL"),
   requireEnv("SUPABASE_SECRET_KEY"),
 );
-const admin = connectAdmin(requireEnv("DATABASE_ADMIN_URL"));
+const admin = connectAdmin(requireEnv("DATABASE_DIRECT_URL"));
 const id = randomUUID();
 const password = newTempPassword(24);
 
